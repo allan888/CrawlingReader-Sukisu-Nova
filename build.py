@@ -1,0 +1,49 @@
+"""Build a SukiSU Nova ZIP with a pinned, release-signed Reader APK."""
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from hashlib import sha256
+from urllib.request import urlopen
+import os
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parent
+out = root / "build"
+out.mkdir(exist_ok=True)
+sdk = Path(os.environ["ANDROID_HOME"])
+android = sdk / "platforms/android-36/android.jar"
+windows = os.name == "nt"
+javac = Path(os.environ["JAVA_HOME"]) / "bin" / ("javac.exe" if windows else "javac")
+d8 = sdk / "build-tools/36.0.0" / ("d8.bat" if windows else "d8")
+expected = "a562de34e2407c66243ef72df3f57c99508dcae41b93e8fefc74a1f06d3bca5a"
+if len(sys.argv) == 2:
+    apk = Path(sys.argv[1]).read_bytes()
+else:
+    url = "https://github.com/allan888/CrawlingReader/releases/download/v1.0.6/CrawlingReader.apk"
+    with urlopen(url, timeout=60) as response:
+        apk = response.read()
+if sha256(apk).hexdigest() != expected:
+    raise SystemExit("Reader APK mismatch")
+subprocess.run([javac, "--release", "11", "-encoding", "UTF-8", "-cp", android,
+                "-d", out, root / "src/ReaderDefaults.java"], check=True)
+subprocess.run([d8, "--min-api", "36", "--lib", android, "--output", out / "reader.jar",
+                out / "ReaderDefaults.class"], check=True)
+files = {f.name: f.read_bytes().replace(b"\r\n", b"\n") for f in (root / "module").iterdir()
+         if f.suffix in (".prop", ".sh")}
+files["payload/app/CrawlingReader/CrawlingReader.apk"] = apk
+files["reader.jar"] = (out / "reader.jar").read_bytes()
+files["SHA256SUMS"] = "".join(f"{sha256(data).hexdigest()}  {name}\n"
+    for name, data in sorted(files.items()) if name.endswith((".apk", ".jar"))).encode()
+target = out / "CrawlingReader-SukiSU-Nova-v1.0.0.zip"
+with ZipFile(target, "w") as z:
+    for name, data in sorted(files.items()):
+        entry = ZipInfo(name)
+        entry.create_system = 3
+        entry.external_attr = (0o100755 if name.endswith(".sh") else 0o100644) << 16
+        z.writestr(entry, data, compress_type=ZIP_DEFLATED)
+with ZipFile(target) as z:
+    if z.testzip() is not None or set(z.namelist()) != set(files):
+        raise SystemExit("Invalid ZIP")
+checksum = f"{sha256(target.read_bytes()).hexdigest()}  {target.name}\n"
+(out / "SHA256SUMS").write_bytes(checksum.encode())
+print(checksum)
