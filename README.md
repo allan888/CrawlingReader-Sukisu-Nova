@@ -1,8 +1,8 @@
 # CrawlingReader for SukiSU Nova
 
-适配 **Redmi K20 Pro（raphael）· Android 16 / API 36 · SukiSU Nova**。内置 [CrawlingReader v1.0.6](https://github.com/allan888/CrawlingReader/releases/tag/v1.0.6) 的正式签名 APK。
+适配 **Redmi K20 Pro（raphael）· Android 16 / API 36 · SukiSU Nova**。内置 [CrawlingReader v1.0.7](https://github.com/allan888/CrawlingReader/releases/tag/v1.0.7) 的正式签名 APK。
 
-[下载模块 ZIP](https://github.com/allan888/CrawlingReader-Sukisu-Nova/releases/latest/download/CrawlingReader-SukiSU-Nova-v1.0.0.zip) · [校验值](https://github.com/allan888/CrawlingReader-Sukisu-Nova/releases/latest/download/SHA256SUMS)
+[下载模块 ZIP](https://github.com/allan888/CrawlingReader-Sukisu-Nova/releases/latest/download/CrawlingReader-SukiSU-Nova-v1.1.0.zip) · [校验值](https://github.com/allan888/CrawlingReader-Sukisu-Nova/releases/latest/download/SHA256SUMS)
 
 ## 安装与使用
 
@@ -14,9 +14,9 @@
 ## 行为与边界
 
 - 安装过程检查设备、系统版本、APK 和辅助程序摘要，在独立挂载命名空间预检。若已有阅读器，还会核对签名。需要支持只读 OverlayFS、BusyBox unshare 和 Nova 启动脚本。
-- 开机在 `/system_ext/app` 增加一层只读挂载。CrawlingReader 是普通系统应用，不申请特权白名单、平台签名或应用内 root。原有同签名版本可能以更新后的系统应用保留在 /data/app。应用内升级后，模块里的基础 APK 仍是 v1.0.6。
+- 开机在 `/system_ext/app` 增加一层只读挂载。CrawlingReader 是普通系统应用，不申请特权白名单、平台签名或应用内 root。原有同签名版本可能以更新后的系统应用保留在 /data/app。应用内升级后，模块里的基础 APK 仍是 v1.0.7。
 - 由独立的 root 辅助程序通过 Android 16 包管理服务写入普通首选应用规则。只处理用户 0 的 `ACTION_VIEW` 和 `content://`。不直接编辑系统 XML。ROM 若修改内部接口，可能无法设置，需查看日志。
-- 支持常见文本、Markdown、PDF、配置、日志、JSON、XML、YAML、CSV 和源码等。按 33 种明确 MIME 类型及 41 种扩展名测试。空类型、缺失类型和 application/octet-stream 只对指定文件后缀匹配，不设全局二进制文件默认值。若 URI 没有文件名且类型也不明确，系统无法判断扩展名。
+- 支持 Word（DOC、DOCX）、PowerPoint（PPT、PPTX）、Excel（XLS、XLSX）只读预览及常见文本、Markdown、PDF、配置、日志、JSON、XML、YAML、CSV 和源码等。按 39 种明确 MIME 类型及 47 种扩展名测试。空类型、缺失类型和 application/octet-stream 只对指定文件后缀匹配，不设全局二进制文件默认值。若 URI 没有文件名且类型也不明确，系统无法判断扩展名。
 - 首选项会受到现有默认值、第三方候选应用和 ROM 策略影响。状态日志会列出未生效的规则。不同文件管理器传递的 URI 和 MIME 可能不同。
 
 ## 检查
@@ -48,3 +48,5 @@ cmd package clear-package-preferred-activities io.github.allan888.reader
 ## 验证范围
 
 在 raphael 真机上通过独立命名空间的挂载预检和签名检查。Android 16 模拟器中用临时内存层承载 APK，重启 Android 框架后确认 SYSTEM 和 UPDATED_SYSTEM_APP 标志。安装第二个候选阅读器后验证了首选项写入、框架重启后的匹配及清除操作。尚未在真机全局安装并重启验证。
+
+v1.1.0 在 Android 16 模拟器中验证了 47 种扩展名和 39 种明确 MIME 类型。通过未指定目标应用的系统打开请求，六种 Office 样例均由模块中的正式签名版 v1.0.7 打开。

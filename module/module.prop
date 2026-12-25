@@ -1,6 +1,6 @@
 id=crawlingreader_nova
 name=CrawlingReader for SukiSU Nova
-version=v1.0.0 (Reader 1.0.6)
-versionCode=10000
+version=v1.1.0 (Reader 1.0.7)
+versionCode=10100
 author=allan888
 description=Android 16 · Redmi K20 Pro / raphael。只读挂载 CrawlingReader 为普通系统应用。首次启动配置文档默认打开方式，操作按钮重新应用并验证。

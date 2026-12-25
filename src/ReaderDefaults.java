@@ -11,7 +11,16 @@ public final class ReaderDefaults {
     static final ComponentName READER = new ComponentName(PKG, PKG+".MainActivity");
     static final String SIGNER = "78550ebc2fff0a4fc3f1bc23dff88ec74a337c77d5a8f4d77de32eb0f0cdffb0";
     static final String[] EXT = ("conf log cfg config ini properties env toml txt text md markdown mdown pdf json jsonl "
-            +"xml yaml yml csv tsv sh bat prop rc gradle sql js css html java kt py c h cpp rs go lua srt ass").split(" ");
+            +"xml yaml yml csv tsv sh bat prop rc gradle sql js css html java kt py c h cpp rs go lua srt ass "
+            +"doc docx ppt pptx xls xlsx").split(" ");
+    static final String[][] OFFICE = {
+        {"doc", "application/msword"},
+        {"docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"},
+        {"ppt", "application/vnd.ms-powerpoint"},
+        {"pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation"},
+        {"xls", "application/vnd.ms-excel"},
+        {"xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
+    };
     static final String[] TYPES = ("text/plain text/markdown text/x-markdown text/x-log text/x-conf text/x-ini "
             +"text/csv text/tab-separated-values text/xml text/yaml text/x-yaml text/css text/javascript "
             +"text/x-java-source text/x-python text/x-shellscript text/x-c text/x-c++src text/x-kotlin "
@@ -115,6 +124,7 @@ public final class ReaderDefaults {
             if (suffix.equals("javascript")) suffix="js";
             failed += check(apply,t,new String[]{suffix});
         }
+        for (String[] format:OFFICE) failed += check(apply,format[1],new String[]{format[0]});
         failed += check(apply,"application/octet-stream",EXT);
         failed += check(apply,null,EXT);
         failed += check(apply,"",EXT);

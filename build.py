@@ -15,11 +15,11 @@ android = sdk / "platforms/android-36/android.jar"
 windows = os.name == "nt"
 javac = Path(os.environ["JAVA_HOME"]) / "bin" / ("javac.exe" if windows else "javac")
 d8 = sdk / "build-tools/36.0.0" / ("d8.bat" if windows else "d8")
-expected = "a562de34e2407c66243ef72df3f57c99508dcae41b93e8fefc74a1f06d3bca5a"
+expected = "510c7423453f69cb2e8fe5996a1d3335394649be042fd7537f67d43202196f94"
 if len(sys.argv) == 2:
     apk = Path(sys.argv[1]).read_bytes()
 else:
-    url = "https://github.com/allan888/CrawlingReader/releases/download/v1.0.6/CrawlingReader.apk"
+    url = "https://github.com/allan888/CrawlingReader/releases/download/v1.0.7/CrawlingReader.apk"
     with urlopen(url, timeout=60) as response:
         apk = response.read()
 if sha256(apk).hexdigest() != expected:
@@ -34,7 +34,7 @@ files["payload/app/CrawlingReader/CrawlingReader.apk"] = apk
 files["reader.jar"] = (out / "reader.jar").read_bytes()
 files["SHA256SUMS"] = "".join(f"{sha256(data).hexdigest()}  {name}\n"
     for name, data in sorted(files.items()) if name.endswith((".apk", ".jar"))).encode()
-target = out / "CrawlingReader-SukiSU-Nova-v1.0.0.zip"
+target = out / "CrawlingReader-SukiSU-Nova-v1.1.0.zip"
 with ZipFile(target, "w") as z:
     for name, data in sorted(files.items()):
         entry = ZipInfo(name)
