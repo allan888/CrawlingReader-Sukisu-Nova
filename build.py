@@ -32,11 +32,11 @@ android = sdk / "platforms/android-36/android.jar"
 windows = os.name == "nt"
 javac = Path(os.environ["JAVA_HOME"]) / "bin" / ("javac.exe" if windows else "javac")
 d8 = sdk / "build-tools/36.0.0" / ("d8.bat" if windows else "d8")
-expected = "510c7423453f69cb2e8fe5996a1d3335394649be042fd7537f67d43202196f94"
+expected = "15337928728b80b731988b2ab65ba0d6299aee66ac59d410f55c53433d690d78"
 if len(sys.argv) == 2:
     apk = Path(sys.argv[1]).read_bytes()
 else:
-    url = "https://github.com/allan888/CrawlingReader/releases/download/v1.0.7/CrawlingReader.apk"
+    url = "https://github.com/allan888/CrawlingReader/releases/download/v1.0.8/CrawlingReader.apk"
     with urlopen(url, timeout=60) as response:
         apk = response.read()
 if sha256(apk).hexdigest() != expected:

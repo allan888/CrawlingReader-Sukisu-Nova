@@ -1,8 +1,8 @@
 # CrawlingReader for SukiSU Nova
 
-适配 **Redmi K20 Pro（raphael）· Android 16 / API 36 · SukiSU Nova**。内置 [CrawlingReader v1.0.7](https://github.com/allan888/CrawlingReader/releases/tag/v1.0.7) 的正式签名 APK。
+适配 **Redmi K20 Pro（raphael）· Android 16 / API 36 · SukiSU Nova**。内置 [CrawlingReader v1.0.8](https://github.com/allan888/CrawlingReader/releases/tag/v1.0.8) 的正式签名 APK。支持编辑 DOCX、PPTX 文字和 XLSX 单元格，旧版 DOC、PPT、XLS 需转换后另存副本。
 
-[下载模块 ZIP](https://github.com/allan888/CrawlingReader-Sukisu-Nova/releases/download/v1.1.1/CrawlingReader-SukiSU-Nova-v1.1.1.zip) · [校验值](https://github.com/allan888/CrawlingReader-Sukisu-Nova/releases/download/v1.1.1/SHA256SUMS) · [更新日志](CHANGELOG.md)
+[下载模块 ZIP](https://github.com/allan888/CrawlingReader-Sukisu-Nova/releases/download/v1.2.0/CrawlingReader-SukiSU-Nova-v1.2.0.zip) · [校验值](https://github.com/allan888/CrawlingReader-Sukisu-Nova/releases/download/v1.2.0/SHA256SUMS) · [更新日志](CHANGELOG.md)
 
 ## 模块更新
 
@@ -20,7 +20,7 @@
 ## 行为与边界
 
 - 安装过程检查设备、系统版本、APK 和辅助程序摘要，在独立挂载命名空间预检。若已有阅读器，还会核对签名。需要支持只读 OverlayFS、BusyBox unshare 和 Nova 启动脚本。
-- 开机在 `/system_ext/app` 增加一层只读挂载。CrawlingReader 是普通系统应用，不申请特权白名单、平台签名或应用内 root。原有同签名版本可能以更新后的系统应用保留在 /data/app。应用内升级后，模块里的基础 APK 仍是 v1.0.7。
+- 开机在 `/system_ext/app` 增加一层只读挂载。CrawlingReader 是普通系统应用，不申请特权白名单、平台签名或应用内 root。原有同签名版本可能以更新后的系统应用保留在 /data/app。应用内升级后，模块里的基础 APK 仍是 v1.0.8。
 - 由独立的 root 辅助程序通过 Android 16 包管理服务写入普通首选应用规则。只处理用户 0 的 `ACTION_VIEW` 和 `content://`。不直接编辑系统 XML。ROM 若修改内部接口，可能无法设置，需查看日志。
 - 支持 Word（DOC、DOCX）、PowerPoint（PPT、PPTX）、Excel（XLS、XLSX）只读预览及常见文本、Markdown、PDF、配置、日志、JSON、XML、YAML、CSV 和源码等。按 39 种明确 MIME 类型及 47 种扩展名测试。空类型、缺失类型和 application/octet-stream 只对指定文件后缀匹配，不设全局二进制文件默认值。若 URI 没有文件名且类型也不明确，系统无法判断扩展名。
 - 首选项会受到现有默认值、第三方候选应用和 ROM 策略影响。状态日志会列出未生效的规则。不同文件管理器传递的 URI 和 MIME 可能不同。
