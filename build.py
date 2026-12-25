@@ -3,11 +3,28 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from hashlib import sha256
 from urllib.request import urlopen
+import json
 import os
 import subprocess
 import sys
 
 root = Path(__file__).resolve().parent
+repo = "allan888/CrawlingReader-Sukisu-Nova"
+raw = f"https://raw.githubusercontent.com/{repo}/main"
+props = dict(line.split("=", 1) for line in (root / "module/module.prop").read_text(encoding="utf-8").splitlines()
+             if "=" in line and not line.startswith("#"))
+tag = props["version"].split()[0]
+asset = f"CrawlingReader-SukiSU-Nova-{tag}.zip"
+manifest = json.loads((root / "update.json").read_text(encoding="utf-8"))
+if props.get("updateJson") != f"{raw}/update.json" or manifest != {
+    "version": props["version"],
+    "versionCode": int(props["versionCode"]),
+    "zipUrl": f"https://github.com/{repo}/releases/download/{tag}/{asset}",
+    "changelog": f"{raw}/CHANGELOG.md",
+}:
+    raise SystemExit("module.prop and update.json must match the GitHub release")
+if (root / "CHANGELOG.md").read_text(encoding="utf-8").splitlines()[0] != f"# {tag}":
+    raise SystemExit("Add release notes to CHANGELOG.md")
 out = root / "build"
 out.mkdir(exist_ok=True)
 sdk = Path(os.environ["ANDROID_HOME"])
@@ -34,7 +51,7 @@ files["payload/app/CrawlingReader/CrawlingReader.apk"] = apk
 files["reader.jar"] = (out / "reader.jar").read_bytes()
 files["SHA256SUMS"] = "".join(f"{sha256(data).hexdigest()}  {name}\n"
     for name, data in sorted(files.items()) if name.endswith((".apk", ".jar"))).encode()
-target = out / "CrawlingReader-SukiSU-Nova-v1.1.0.zip"
+target = out / asset
 with ZipFile(target, "w") as z:
     for name, data in sorted(files.items()):
         entry = ZipInfo(name)

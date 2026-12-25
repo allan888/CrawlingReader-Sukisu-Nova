@@ -2,7 +2,13 @@
 
 适配 **Redmi K20 Pro（raphael）· Android 16 / API 36 · SukiSU Nova**。内置 [CrawlingReader v1.0.7](https://github.com/allan888/CrawlingReader/releases/tag/v1.0.7) 的正式签名 APK。
 
-[下载模块 ZIP](https://github.com/allan888/CrawlingReader-Sukisu-Nova/releases/latest/download/CrawlingReader-SukiSU-Nova-v1.1.0.zip) · [校验值](https://github.com/allan888/CrawlingReader-Sukisu-Nova/releases/latest/download/SHA256SUMS)
+[下载模块 ZIP](https://github.com/allan888/CrawlingReader-Sukisu-Nova/releases/download/v1.1.1/CrawlingReader-SukiSU-Nova-v1.1.1.zip) · [校验值](https://github.com/allan888/CrawlingReader-Sukisu-Nova/releases/download/v1.1.1/SHA256SUMS) · [更新日志](CHANGELOG.md)
+
+## 模块更新
+
+从 v1.1.1 起，Nova 可通过 [update.json](https://raw.githubusercontent.com/allan888/CrawlingReader-Sukisu-Nova/main/update.json) 检查模块新版本。旧版没有该地址，需手动下载上方 ZIP，在 Nova 中覆盖安装并重启一次，无需先卸载。仅更新阅读器 APK 不会更新模块。
+
+发布新版本时，请递增 module/module.prop 中的 versionCode，同步版本号、update.json、CHANGELOG.md 和下载链接。构建会核对清单与 ZIP 名称。发布后请从线上清单回下载并核对安装包。
 
 ## 安装与使用
 
